@@ -579,6 +579,28 @@ print("1970")
 print(top_10_diff_1970[['Developer', 'Difference']])
 ```
 
+# Calculating the Average Percentage of Japanese Sales
+## Grouped the dataframe by Japan Sales and calculated total sales:
+```python
+grouped_1970 = df_1970.groupby('Japan Sales')['Total Sales'].apply(list).reset_index()
+```
+* This groups the dataframe by Japan Sales and computes a list of Total Sales for each unique value of Japan Sales.
+## 2. Loop through the grouped dataframe to compute percentages
+```python
+for index, row in grouped_1970.iterrows():
+    valid_scores_1970 = [game for game in row['Japan Sales'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
+    if valid_scores_1970:
+        percentage_1970 = (grouped_1970['Japan Sales'] /grouped_1970['Total Sales']) * 100
+        average_percentage = percentage_1970.mean()
+        print("The average percentage sales for Japan is : ", average_percentage)
+```
+* This loop goes through each row of the grouped dataframe.
+* We filtered out invalid sales values.
+* For valid values, it computes the percentage of Japanese sales with respect to total sales.
+* Finally, it prints out the average percentage of sales for Japan.
+
+
+
 
 
 
