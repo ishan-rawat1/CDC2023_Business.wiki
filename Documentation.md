@@ -277,14 +277,278 @@ sorted_Developer_counts_2020 = sorted(Developer_counts_dict_2020.items(), key=la
 for Developer, count in sorted_Developer_counts_2020:
     print(f"Developer_2020: {Developer}, Game Count: {count}")
 ```
-## Computing and displaying top 10 game developers for each decade (1970s, 1980s, 1990s, 2000s, 2010s, and 2020s) based on their average critic scores
+## 4. Computing and displaying top 10 game developers for each decade (1970s, 1980s, 1990s, 2000s, 2010s, and 2020s) based on their average **critic scores**
 * Grouping the data by **'Developer'**.
 * Filtering out invalid critic scores.
 * Calculating the average critic score for each developer.
 * Sorting the developers by their average critic score in descending order.
 * Printing out the top 10 developers for each decade.
 
+```python
+grouped_1970 = df_1970.groupby('Developer')['Critic Score'].apply(list).reset_index()
 
+# Creating a dictionary to store average scores for each Developer
+avg_scores_dict_1970 = {}
 
+for index, row in grouped_1970.iterrows():
+    # Filtering out invalid scores
+    valid_scores_1970 = [game for game in row['Critic Score'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
 
+    if valid_scores_1970:
+        avg_1970 = sum(valid_scores_1970) / len(valid_scores_1970)
+        avg_scores_dict_1970[row['Developer']] = (avg_1970, len(valid_scores_1970))
+
+# Sorting Developers by their average scores in descending order
+sorted_Developers_1970 = sorted(avg_scores_dict_1970.items(), key=lambda x: (x[1][0], x[1][1]), reverse=True)
+
+for i, (Developer, (avg, count)) in enumerate(sorted_Developers_1970[:10], 1):
+  #11 to cover unknown
+    print("1970")
+    print(f"Developer: {Developer}")
+    print("The average critic values for each Developer is:", round(avg, 2))
+    print(f"Number of critic scores: {count}")
+    print("\n")
+
+grouped_1980 = df_1980.groupby('Developer')['Critic Score'].apply(list).reset_index()
+
+# Creating a dictionary to store average scores for each Developer
+avg_scores_dict_1980 = {}
+
+for index, row in grouped_1980.iterrows():
+    # Filtering out invalid scores
+    valid_scores_1980 = [game for game in row['Critic Score'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
+
+    if valid_scores_1980:
+        avg_1980 = sum(valid_scores_1980) / len(valid_scores_1980)
+        avg_scores_dict_1980[row['Developer']] = (avg_1980, len(valid_scores_1980))
+
+# Sorting Developers by their average scores in descending order
+sorted_Developers_1980 = sorted(avg_scores_dict_1980.items(), key=lambda x: (x[1][0], x[1][1]), reverse=True)
+
+for i, (Developer, (avg, count)) in enumerate(sorted_Developers_1980[:10], 1):
+    print("1980")
+    print(f"Developer: {Developer}")
+    print("The average critic values for each Developer is:", round(avg, 2))
+    print(f"Number of critic scores: {count}")
+    print("\n")
+
+grouped_1990 = df_1980.groupby('Developer')['Critic Score'].apply(list).reset_index()
+
+# Creating a dictionary to store average scores for each Developer
+avg_scores_dict_1990 = {}
+
+for index, row in grouped_1990.iterrows():
+    # Filtering out invalid scores
+    valid_scores_1990 = [game for game in row['Critic Score'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
+
+    if valid_scores_1990:
+        avg_1990 = sum(valid_scores_1990) / len(valid_scores_1990)
+        avg_scores_dict_1990[row['Developer']] = (avg_1990, len(valid_scores_1990))
+
+# Sorting Developers by their average scores in descending order
+sorted_Developers_1990 = sorted(avg_scores_dict_1990.items(), key=lambda x: (x[1][0], x[1][1]), reverse=True)
+
+for i, (Developer, (avg, count)) in enumerate(sorted_Developers_1990[:10], 1):
+    print("1990")
+    print(f"Developer: {Developer}")
+    print("The average critic values for each Developer is:", round(avg, 2))
+    print(f"Number of critic scores: {count}")
+    print("\n")
+
+grouped_2000 = df_2000.groupby('Developer')['Critic Score'].apply(list).reset_index()
+
+# Creating a dictionary to store average scores for each Developer
+avg_scores_dict_2000 = {}
+
+for index, row in grouped_2000.iterrows():
+    # Filtering out invalid scores
+    valid_scores_2000 = [game for game in row['Critic Score'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
+
+    if valid_scores_2000:
+        avg_2000 = sum(valid_scores_2000) / len(valid_scores_2000)
+        avg_scores_dict_2000[row['Developer']] = (avg_2000, len(valid_scores_2000))
+
+# Sorting Developers by their average scores in descending order
+sorted_Developers_2000 = sorted(avg_scores_dict_2000.items(), key=lambda x: (x[1][0], x[1][1]), reverse=True)
+
+for i, (Developer, (avg, count)) in enumerate(sorted_Developers_2000[:10], 1):
+    print("2000")
+    print(f"Developer: {Developer}")
+    print("The average critic values for each Developer is:", round(avg, 2))
+    print(f"Number of critic scores: {count}")
+    print("\n")
+
+grouped_2010 = df_2010.groupby('Developer')['Critic Score'].apply(list).reset_index()
+
+# Creating a dictionary to store average scores for each Developer
+avg_scores_dict_2010 = {}
+
+for index, row in grouped_2010.iterrows():
+    # Filtering out invalid scores
+    valid_scores_2010 = [game for game in row['Critic Score'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
+
+    if valid_scores_2010:
+        avg_2010 = sum(valid_scores_2010) / len(valid_scores_2010)
+        avg_scores_dict_2010[row['Developer']] = (avg_2010, len(valid_scores_2010))
+
+# Sorting Developers by their average scores in descending order
+sorted_Developers_2010 = sorted(avg_scores_dict_2010.items(), key=lambda x: (x[1][0], x[1][1]), reverse=True)
+
+for i, (Developer, (avg, count)) in enumerate(sorted_Developers_2010[:10], 1):
+    print("2010")
+    print(f"Developer: {Developer}")
+    print("The average critic values for each Developer is:", round(avg, 2))
+    print(f"Number of critic scores: {count}")
+    print("\n")
+
+grouped_2020 = df_2020.groupby('Developer')['Critic Score'].apply(list).reset_index()
+
+# Creating a dictionary to store average scores for each Developer
+avg_scores_dict_2020 = {}
+
+for index, row in grouped_2020.iterrows():
+    # Filtering out invalid scores
+    valid_scores_2020 = [game for game in row['Critic Score'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
+
+    if valid_scores_2020:
+        avg_2020 = sum(valid_scores_2020) / len(valid_scores_2020)
+        avg_scores_dict_2020[row['Developer']] = (avg_2020, len(valid_scores_2020))
+
+# Sorting Developers by their average scores in descending order
+sorted_Developers_2020 = sorted(avg_scores_dict_2020.items(), key=lambda x: (x[1][0], x[1][1]), reverse=True)
+
+for i, (Developer, (avg, count)) in enumerate(sorted_Developers_2020[:10], 1):
+  #11 to account for unknown
+    print("2020")
+    print(f"Developer: {Developer}")
+    print("The average critic values for each Developer is:", round(avg, 2))
+    print(f"Number of critic scores: {count}")
+    print("\n")
+```
+## 5. Computing and displaying top 10 game developers for each decade (1970s, 1980s, 1990s, 2000s, 2010s, and 2020s) based on their average **user scores**
+Doing the same steps as the last time, but analyzing user scores.
+
+```python
+grouped_1970 = df_1970.groupby('Developer')['User Score'].apply(list).reset_index()
+
+avg_scores_dict_1970 = {}
+
+for index, row in grouped_1970.iterrows():
+    valid_scores_1970 = [game for game in row['User Score'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
+
+    if valid_scores_1970:
+        avg_1970 = sum(valid_scores_1970) / len(valid_scores_1970)
+        avg_scores_dict_1970[row['Developer']] = (avg_1970, len(valid_scores_1970))
+
+sorted_Developers_1970 = sorted(avg_scores_dict_1970.items(), key=lambda x: (x[1][0], x[1][1]), reverse=True)
+
+for i, (Developer, (avg, count)) in enumerate(sorted_Developers_1970[:10], 1):
+  #11 to cover unknown
+    print("1970")
+    print(f"Developer: {Developer}")
+    print("The average user values for each Developer is:", round(avg, 2))
+    print(f"Number of user scores: {count}")
+    print("\n")
+
+grouped_1980 = df_1980.groupby('Developer')['User Score'].apply(list).reset_index()
+
+avg_scores_dict_1980 = {}
+
+for index, row in grouped_1980.iterrows():
+    valid_scores_1980 = [game for game in row['User Score'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
+
+    if valid_scores_1980:
+        avg_1980 = sum(valid_scores_1980) / len(valid_scores_1980)
+        avg_scores_dict_1980[row['Developer']] = (avg_1980, len(valid_scores_1980))
+
+sorted_Developers_1980 = sorted(avg_scores_dict_1980.items(), key=lambda x: (x[1][0], x[1][1]), reverse=True)
+
+for i, (Developer, (avg, count)) in enumerate(sorted_Developers_1980[:10], 1):
+    print("1980")
+    print(f"Developer: {Developer}")
+    print("The average user values for each Developer is:", round(avg, 2))
+    print(f"Number of user scores: {count}")
+    print("\n")
+
+grouped_1990 = df_1980.groupby('Developer')['User Score'].apply(list).reset_index()
+
+avg_scores_dict_1990 = {}
+
+for index, row in grouped_1990.iterrows():
+    valid_scores_1990 = [game for game in row['User Score'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
+
+    if valid_scores_1990:
+        avg_1990 = sum(valid_scores_1990) / len(valid_scores_1990)
+        avg_scores_dict_1990[row['Developer']] = (avg_1990, len(valid_scores_1990))
+
+sorted_Developers_1990 = sorted(avg_scores_dict_1990.items(), key=lambda x: (x[1][0], x[1][1]), reverse=True)
+
+for i, (Developer, (avg, count)) in enumerate(sorted_Developers_1990[:10], 1):
+    print("1990")
+    print(f"Developer: {Developer}")
+    print("The average user values for each Developer is:", round(avg, 2))
+    print(f"Number of user scores: {count}")
+    print("\n")
+
+grouped_2000 = df_2000.groupby('Developer')['User Score'].apply(list).reset_index()
+
+avg_scores_dict_2000 = {}
+
+for index, row in grouped_2000.iterrows():
+    valid_scores_2000 = [game for game in row['User Score'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
+
+    if valid_scores_2000:
+        avg_2000 = sum(valid_scores_2000) / len(valid_scores_2000)
+        avg_scores_dict_2000[row['Developer']] = (avg_2000, len(valid_scores_2000))
+
+sorted_Developers_2000 = sorted(avg_scores_dict_2000.items(), key=lambda x: (x[1][0], x[1][1]), reverse=True)
+
+for i, (Developer, (avg, count)) in enumerate(sorted_Developers_2000[:10], 1):
+    print("2000")
+    print(f"Developer: {Developer}")
+    print("The average user values for each Developer is:", round(avg, 2))
+    print(f"Number of user scores: {count}")
+    print("\n")
+
+grouped_2010 = df_2010.groupby('Developer')['User Score'].apply(list).reset_index()
+
+avg_scores_dict_2010 = {}
+
+for index, row in grouped_2010.iterrows():
+    valid_scores_2010 = [game for game in row['User Score'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
+
+    if valid_scores_2010:
+        avg_2010 = sum(valid_scores_2010) / len(valid_scores_2010)
+        avg_scores_dict_2010[row['Developer']] = (avg_2010, len(valid_scores_2010))
+
+sorted_Developers_2010 = sorted(avg_scores_dict_2010.items(), key=lambda x: (x[1][0], x[1][1]), reverse=True)
+
+for i, (Developer, (avg, count)) in enumerate(sorted_Developers_2010[:10], 1):
+    print("2010")
+    print(f"Developer: {Developer}")
+    print("The average user values for each Developer is:", round(avg, 2))
+    print(f"Number of user scores: {count}")
+    print("\n")
+
+grouped_2020 = df_2020.groupby('Developer')['User Score'].apply(list).reset_index()
+
+avg_scores_dict_2020 = {}
+
+for index, row in grouped_2020.iterrows():
+    valid_scores_2020 = [game for game in row['User Score'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
+
+    if valid_scores_2020:
+        avg_2020 = sum(valid_scores_2020) / len(valid_scores_2020)
+        avg_scores_dict_2020[row['Developer']] = (avg_2020, len(valid_scores_2020))
+
+sorted_Developers_2020 = sorted(avg_scores_dict_2020.items(), key=lambda x: (x[1][0], x[1][1]), reverse=True)
+
+for i, (Developer, (avg, count)) in enumerate(sorted_Developers_2020[:10], 1):
+  #11 to account for unknown
+    print("2020")
+    print(f"Developer: {Developer}")
+    print("The average user values for each Developer is:", round(avg, 2))
+    print(f"Number of user scores: {count}")
+    print("\n")
+```
 
