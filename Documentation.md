@@ -552,3 +552,34 @@ for i, (Developer, (avg, count)) in enumerate(sorted_Developers_2020[:10], 1):
     print("\n")
 ```
 
+# Finding the Top Differences between Critic Score and User Score of Developers for each decade
+## 1. Filtering out rows where scores are valid
+```python
+valid_df_1970 = df_1970.dropna(subset=['Critic Score', 'User Score']).copy()
+```
+* Here, the code removes rows (games) where either the **Critic Score** or **User Score** is not available (NaN).
+* **.copy()** creates a copy of the dataframe so that the original dataframe isn't affected by subsequent operations.
+
+## 2. Calculating the absolute difference between Critic and User scores:
+```python
+valid_df_1970.loc[:, 'Difference'] = abs(valid_df_1970['Critic Score'] - valid_df_1970['User Score'])
+```
+* This line computes the absolute difference between the critic and user scores and stores it in a new column named 'Difference'.
+
+## 3. Sorting by the difference and selecting top 10 rows
+```python
+top_10_diff_1970 = valid_df_1970.sort_values(by='Difference', ascending=False).head(10)
+```
+## 4. Displaying the developers with the maximum difference
+* Code shows the example of print for 1970s decade
+* This process repeats for each of the decades in the dataset.
+
+```python
+print("1970")
+print(top_10_diff_1970[['Developer', 'Difference']])
+```
+
+
+
+
+
