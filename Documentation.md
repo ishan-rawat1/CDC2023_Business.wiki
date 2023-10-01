@@ -150,6 +150,139 @@ print(top_10_diff[['Publisher', 'Difference']])
 
 
 
+# Decade Business Track Data Analysis
+## 1. Loading Datasets
+The datasets for each decade (1970s, 1980s, 1990s, 2000s, 2010s, 2020s) are loaded into separate dataframes using the **'pd.read_csv'** method.
+```python
+df_1970 = pd.read_csv(io.StringIO(data['Business_Dataset(csv)(1970).csv'].decode('utf-8')))
+df_1980 = pd.read_csv(io.StringIO(data['Business_Dataset(csv)(1980).csv'].decode('utf-8')))
+df_1990 = pd.read_csv(io.StringIO(data['Business_Dataset(csv)(1990).csv'].decode('utf-8')))
+df_2000 = pd.read_csv(io.StringIO(data['Business_Dataset(csv)(2000).csv'].decode('utf-8')))
+df_2010 = pd.read_csv(io.StringIO(data['Business_Dataset(csv)(2010).csv'].decode('utf-8')))
+df_2020 = pd.read_csv(io.StringIO(data['Business_Dataset(csv)(2020).csv'].decode('utf-8')))
+```
+## 2. Displaying Games by Developer
+For each decade, the code groups the dataset by the 'Developer' column and lists all games developed by each developer. This provides a historical view of game production and allows us to see which developers were active during each decade and what games they produced.
+
+```python
+grouped = df_1970.groupby('Developer')['Game'].apply(list).reset_index()
+for index, row in grouped.iterrows():
+    print(f"Developer: {row['Developer']}")
+    for game in row['Game']:
+        print(f" - {game}")
+    print("\n")
+
+grouped = df_1980.groupby('Developer')['Game'].apply(list).reset_index()
+for index, row in grouped.iterrows():
+    print(f"Developer: {row['Developer']}")
+    for game in row['Game']:
+        print(f" - {game}")
+    print("\n")
+
+grouped = df_1990.groupby('Developer')['Game'].apply(list).reset_index()
+for index, row in grouped.iterrows():
+    print(f"Developer: {row['Developer']}")
+    for game in row['Game']:
+        print(f" - {game}")
+    print("\n")
+
+grouped = df_2000.groupby('Developer')['Game'].apply(list).reset_index()
+for index, row in grouped.iterrows():
+    print(f"Developer: {row['Developer']}")
+    for game in row['Game']:
+        print(f" - {game}")
+    print("\n")
+
+grouped = df_2010.groupby('Developer')['Game'].apply(list).reset_index()
+for index, row in grouped.iterrows():
+    print(f"Developer: {row['Developer']}")
+    for game in row['Game']:
+        print(f" - {game}")
+    print("\n")
+
+grouped = df_2010.groupby('Developer')['Game'].apply(list).reset_index()
+for index, row in grouped.iterrows():
+    print(f"Developer: {row['Developer']}")
+    for game in row['Game']:
+        print(f" - {game}")
+    print("\n")
+
+grouped = df_2020.groupby('Developer')['Game'].apply(list).reset_index()
+for index, row in grouped.iterrows():
+    print(f"Developer: {row['Developer']}")
+    for game in row['Game']:
+        print(f" - {game}")
+    print("\n")
+```
+## 3. Counting Games by Developer
+For each decade, we counted the number of games developed by each developer. This gives an indication of the most productive developers for each decade.
+```python
+Developer_counts_dict_1970 = {}
+for Developer in df_1970['Developer']:
+    if Developer in Developer_counts_dict_1970:
+        Developer_counts_dict_1970[Developer] += 1
+    else:
+        Developer_counts_dict_1970[Developer] = 1
+sorted_Developer_counts_1970 = sorted(Developer_counts_dict_1970.items(), key=lambda item: item[1], reverse=True)
+for Developer, count in sorted_Developer_counts_1970:
+    print(f"Developer_1970: {Developer}, Game Count: {count}")
+
+Developer_counts_dict_1980 = {}
+for Developer in df_1980['Developer']:
+    if Developer in Developer_counts_dict_1980:
+        Developer_counts_dict_1980[Developer] += 1
+    else:
+        Developer_counts_dict_1980[Developer] = 1
+sorted_Developer_counts_1980 = sorted(Developer_counts_dict_1980.items(), key=lambda item: item[1], reverse=True)
+for Developer, count in sorted_Developer_counts_1980:
+    print(f"Developer_1980: {Developer}, Game Count: {count}")
+
+Developer_counts_dict_1990 = {}
+for Developer in df_1990['Developer']:
+    if Developer in Developer_counts_dict_1990:
+        Developer_counts_dict_1990[Developer] += 1
+    else:
+        Developer_counts_dict_1990[Developer] = 1
+sorted_Developer_counts_1990 = sorted(Developer_counts_dict_1990.items(), key=lambda item: item[1], reverse=True)
+for Developer, count in sorted_Developer_counts_1990:
+    print(f"Developer_1990: {Developer}, Game Count: {count}")
+
+Developer_counts_dict_2000 = {}
+for Developer in df_2000['Developer']:
+    if Developer in Developer_counts_dict_2000:
+        Developer_counts_dict_2000[Developer] += 1
+    else:
+        Developer_counts_dict_2000[Developer] = 1
+sorted_Developer_counts_2000 = sorted(Developer_counts_dict_2000.items(), key=lambda item: item[1], reverse=True)
+for Developer, count in sorted_Developer_counts_2000:
+    print(f"Developer_2000: {Developer}, Game Count: {count}")
+
+Developer_counts_dict_2010 = {}
+for Developer in df_2010['Developer']:
+    if Developer in Developer_counts_dict_2010:
+        Developer_counts_dict_2010[Developer] += 1
+    else:
+        Developer_counts_dict_2010[Developer] = 1
+sorted_Developer_counts_2010 = sorted(Developer_counts_dict_2010.items(), key=lambda item: item[1], reverse=True)
+for Developer, count in sorted_Developer_counts_2010:
+    print(f"Developer_2010: {Developer}, Game Count: {count}")
+
+Developer_counts_dict_2020 = {}
+for Developer in df_2020['Developer']:
+    if Developer in Developer_counts_dict_2020:
+        Developer_counts_dict_2020[Developer] += 1
+    else:
+        Developer_counts_dict_2020[Developer] = 1
+sorted_Developer_counts_2020 = sorted(Developer_counts_dict_2020.items(), key=lambda item: item[1], reverse=True)
+for Developer, count in sorted_Developer_counts_2020:
+    print(f"Developer_2020: {Developer}, Game Count: {count}")
+```
+## Computing and displaying top 10 game developers for each decade (1970s, 1980s, 1990s, 2000s, 2010s, and 2020s) based on their average critic scores
+* Grouping the data by **'Developer'**.
+* Filtering out invalid critic scores.
+* Calculating the average critic score for each developer.
+* Sorting the developers by their average critic score in descending order.
+* Printing out the top 10 developers for each decade.
 
 
 
