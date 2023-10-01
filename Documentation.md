@@ -59,3 +59,48 @@ for index, row in grouped.iterrows():
         print(f" - {game}")
     print("\n")
 ```
+## 4. Counting Games by Publisher
+* Created a dictionary **('publisher_counts_dict')** to store the number of games each publisher has.
+* Sorted the publishers by game count in descending order and displayed the count.
+```python
+publisher_counts_dict = {}
+for publisher in df['Publisher']:
+    if publisher in publisher_counts_dict:
+        publisher_counts_dict[publisher] += 1
+    else:
+        publisher_counts_dict[publisher] = 1
+sorted_publisher_counts = sorted(publisher_counts_dict.items(), key=lambda item: item[1], reverse=True)
+for publisher, count in sorted_publisher_counts:
+    print(f"Publisher: {publisher}, Game Count: {count}")
+```
+## 5. Computing Average Critic Scores by Publisher
+* Grouped the data by 'Publisher' and gathered the 'Critic Score' for each.
+* Filtered out invalid or missing scores.
+* Computed the average critic score for each publisher.
+* Sorted the publishers by the average score in descending order and displayed the results.
+```python
+grouped1 = df.groupby('Publisher')['Critic Score'].apply(list).reset_index()
+
+# Creating a dictionary to store average scores for each publisher
+avg_scores_dict = {}
+
+for index, row in grouped1.iterrows():
+    # Filter out invalid scores
+    valid_scores = [game for game in row['Critic Score'] if game != '' and pd.notna(game) and isinstance(game, (int, float))]
+
+    if valid_scores:
+        avg = sum(valid_scores) / len(valid_scores)
+        avg_scores_dict[row['Publisher']] = (avg, len(valid_scores))
+
+# Sorting publishers by their average scores in descending order
+sorted_publishers = sorted(avg_scores_dict.items(), key=lambda x: (x[1][0], x[1][1]), reverse=True)
+
+for publisher, (avg, count) in sorted_publishers:
+    print(f"Publisher: {publisher}")
+    print("The average critic values for each publisher is:", round(avg, 2))
+    print(f"Number of critic scores: {count}")
+    print("\n")
+```
+
+
+
